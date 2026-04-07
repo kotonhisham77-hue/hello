@@ -99,12 +99,20 @@
   }
 
   async function addToCart(product) {
+    var productKey = String(product.productKey || '').trim();
+    var title = String(product.title || '').trim();
+    var size = product.size ? String(product.size).trim() : '';
+    if (size) {
+      productKey = productKey + '|' + size;
+      title = title + ' (' + size + ')';
+    }
     const payload = {
-      productKey: product.productKey,
-      title: product.title,
+      productKey: productKey,
+      title: title,
       price: Number(product.price),
       imagePath: product.imagePath || null,
       quantity: product.quantity || 1,
+      size: size || null,
     };
     if (!getToken()) {
       const g = guestUpsert(payload);
@@ -240,42 +248,83 @@
     }
   }
 
-  function bindAddButtons() {
-    document.addEventListener(
-      'click',
-      function (e) {
-        const btn = e.target.closest('.add-to-cart-btn');
-        if (!btn) return;
-        e.preventDefault();
-        const key = btn.getAttribute('data-product-key');
-        const title = btn.getAttribute('data-title');
-        const price = btn.getAttribute('data-price');
-        const imagePath = btn.getAttribute('data-image');
-        if (!key || !title || price == null) {
-          console.warn('Add to cart: missing data-product-key / data-title / data-price');
-          return;
-        }
-        btn.disabled = true;
-        addToCart({ productKey: key, title: title, price: price, imagePath: imagePath })
-          .then(function () {
-            btn.classList.add('cart-added-flash');
-            setTimeout(function () {
-              btn.classList.remove('cart-added-flash');
-            }, 650);
-          })
-          .catch(function (err) {
-            alert(err.message || 'Could not add to cart');
-          })
-          .finally(function () {
-            btn.disabled = false;
-          });
-      },
-      false
-    );
-  }
+function bindQuickViewButtons() {
+        document.addEventListener(
+            'click',
+            function (e) {
+                const btn = e.target.closest('.quick-view-btn');
+                if (!btn) return;
+                e.preventDefault();
+                const card = btn.closest('.product-card');
+                if (!card) return;
+                const addBtn = card.querySelector('.add-to-cart-btn');
+                if (!addBtn) return;
+                const payload = {
+                    productKey: addBtn.getAttribute('data-product-key'),
+                    title: addBtn.getAttribute('data-title'),
+                    price: addBtn.getAttribute('data-price'),
+                    imagePath: addBtn.getAttribute('data-image'),
+                };
+                if (!payload.productKey || !payload.title || payload.price == null) {
+                    console.warn('Quick view: missing product metadata');
+                    return;
+                }
+                try {
+                    sessionStorage.setItem('fallacyQuickViewItem', JSON.stringify(payload));
+                } catch (err) {
+                    console.warn('Could not save quick view payload', err);
+                }
+                window.location.href = 'quickview.html';
+            },
+            false
+        );
+    }
 
-  function init() {
-    bindAddButtons();
+    function bindAddButtons() {
+        document.addEventListener(
+            'click',
+            function (e) {
+                const btn = e.target.closest('.add-to-cart-btn');
+                if (!btn) return;
+                e.preventDefault();
+                const key = btn.getAttribute('data-product-key');
+                const title = btn.getAttribute('data-title');
+                const price = btn.getAttribute('data-price');
+                const imagePath = btn.getAttribute('data-image');
+                const quantity = btn.getAttribute('data-quantity') || '1';
+                const size = btn.getAttribute('data-size');
+                if (!key || !title || price == null) {
+                    console.warn('Add to cart: missing data-product-key / data-title / data-price');
+                    return;
+                }
+                btn.disabled = true;
+                addToCart({
+                    productKey: key,
+                    title: size ? title + ' (' + size + ')' : title,
+                    price: price,
+                    imagePath: imagePath,
+                    quantity: quantity,
+                })
+                    .then(function () {
+                        btn.classList.add('cart-added-flash');
+                        setTimeout(function () {
+                            btn.classList.remove('cart-added-flash');
+                        }, 650);
+                    })
+                    .catch(function (err) {
+                        alert(err.message || 'Could not add to cart');
+                    })
+                    .finally(function () {
+                        btn.disabled = false;
+                    });
+            },
+            false
+        );
+    }
+
+    function init() {
+        bindAddButtons();
+        bindQuickViewButtons();
     refreshBadges();
   }
 

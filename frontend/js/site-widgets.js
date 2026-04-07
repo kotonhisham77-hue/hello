@@ -93,6 +93,15 @@
             .map(function (item) {
               var img = item.imagePath || 'assets/logo.png';
               var pkEnc = encodeURIComponent(String(item.productKey));
+              var sizeHtml = '';
+              if (item.size) {
+                sizeHtml = '<div class="cart-line-size">Size: ' + escapeHtml(item.size) + '</div>';
+              } else if (item.title) {
+                var sizeMatch = item.title.match(/\((XS|S|M|L|XL|XXL|XXXL)\)$/);
+                if (sizeMatch) {
+                  sizeHtml = '<div class="cart-line-size">Size: ' + escapeHtml(sizeMatch[1]) + '</div>';
+                }
+              }
               return (
                 '<div class="cart-line" data-line-id="' +
                 item.id +
@@ -106,6 +115,7 @@
                 '<div class="cart-line-title">' +
                 escapeHtml(item.title) +
                 '</div>' +
+                sizeHtml +
                 '<div class="cart-line-meta">' +
                 Math.round(item.price) +
                 ' BDT · each</div>' +
@@ -186,7 +196,7 @@
       '</div>' +
       '<div class="cart-footer-actions">' +
       '<button type="button" class="btn-secondary" id="widgetClearCart">Clear cart</button>' +
-      '<button type="button" class="btn-primary-profile" id="widgetCheckout">Checkout (demo)</button>' +
+      '<button type="button" class="btn-primary-profile" id="widgetCheckout">Checkout</button>' +
       '</div></div></aside>' +
       '<div class="site-account-pop" id="siteAccountPop" role="dialog" aria-label="Account menu" aria-hidden="true">' +
       '<div class="site-account-pop-inner">' +
@@ -228,7 +238,21 @@
     });
 
     document.getElementById('widgetCheckout').addEventListener('click', function () {
-      showToast('Checkout is a demo — thank you for testing!');
+      if (!window.FallacyCart) {
+        showToast('Could not load checkout');
+        return;
+      }
+      FallacyCart.fetchCart()
+        .then(function (summary) {
+          if (!summary.items || !summary.items.length) {
+            showToast('Your cart is empty');
+            return;
+          }
+          window.location.href = 'checkout.html';
+        })
+        .catch(function () {
+          showToast('Could not load cart');
+        });
     });
 
     document.getElementById('widgetLogout').addEventListener('click', function () {
