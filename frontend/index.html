@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta tags for character encoding and viewport responsiveness -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FALLACYlab-ecommerce site</title>
+    <!-- Link external CSS stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Link to Font Awesome for social media icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- HEADER SECTION -->
+    <!-- Navigation bar with logo, menu, and user icons -->
+    <header class="header">
+        <div class="header-container">
+            <!-- Logo section on the left -->
+            <div class="logo">
+                <img src="assets/logo.png" alt="Fallacy lab Logo">
+                <span class="brand-name">FALLACY LAB</span>
+            </div>
+
+            <!-- Main navigation menu in the center -->
+            <nav class="nav-menu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#categories" class="nav-link">Categories</a>
+                <a href="#products" class="nav-link">Products</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <!-- User icons section on the right -->
+            <div class="header-icons">
+                <!-- Search icon with input field -->
+                <div class="search-box">
+                    <input type="text" placeholder="Search products...">
+                    <button class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                <button type="button" class="icon-link js-open-cart" title="Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="badge badge--hidden" data-cart-badge>0</span>
+                </button>
+                <button type="button" class="icon-link js-open-account" title="Account">
+                    <i class="fas fa-user"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO BANNER SECTION  -->
+    <!-- Full-width hero section with background image and CTA button -->
+    <section class="hero1" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">Discover Your Style</h1>
+            <p class="hero-subtitle">Explore our premium collection of products</p>
+            <button class="cta-button">Shop Now</button>
+        </div>
+    </section>
+
+    <!-- PRODUCT CATEGORIES SECTION  -->
+    <!-- Grid layout displaying different product categories -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <h2 class="section-title">Browse by Category</h2>
+            <div class="categories-grid">
+                <!-- Category 1 -->
+                <a href="winter.html" class="category-card-link">
+                    <div class="category-card">
+                        <div class="category-icon"><i class="fa-solid fa-snowflake"></i></div>
+                        <h3>WINTER COLLECTION</h3>
+                    </div>
+                </a>
+                <!-- Category 2 -->
+                <a href="summer.html" class="category-card-link">
+                    <div class="category-card">
+                        <div class="category-icon"><i class="fas fa-tshirt"></i></div>
+                        <h3>SUMMER COLLECTION</h3>
+                    </div>
+                </a>
+                <!-- Category 3 -->
+                <a href="jersey.html" class="category-card-link">
+                    <div class="category-card">
+                        <div class="category-icon"><i class="fa-solid fa-futbol"></i></div>
+                        <h3>JERSEY</h3>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED PRODUCTS SECTION -->
+    <!-- Showcase of featured products with images, prices, and add to cart buttons -->
+    <section class="featured-products" id="products">
+        <div class="container">
+            <h2 class="section-title">Featured Products</h2>
+            <div class="products-grid">
+                <!-- Product card 1 -->
+                <div class="product-card">
+                    <!-- Product image with discount badge overlay -->
+                    <div class="product-image-wrapper">
+                        <img src="assets/one.png" alt="Product 1 - Premium Fashion Item" class="product-image">
+                        <!-- Quick view overlay on hover -->
+                        <div class="overlay">
+                            <button class="quick-view-btn">Quick View</button>
+                        </div>
+                    </div>
+                    <!-- Product details: title, price, rating -->
+                    <div class="product-details">
+                        <h3 class="product-title">GOTIRODOK hoddie</h3>
+                        <!-- Price -->
+                        <div class="product-price">
+                            <span class="original-price" style="text-decoration: none; color: var(--primary-color); font-size: 18px;">650 BDT</span>
+                        </div>
+                        <!-- Add to cart button -->
+                        <button type="button" class="add-to-cart-btn" data-product-key="featured-home-1" data-title="GOTIRODOK hoddie" data-price="650" data-image="assets/one.png">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product card 2 -->
+                <div class="product-card">
+                    <!-- Product image with discount badge overlay -->
+                    <div class="product-image-wrapper">
+                        <img src="assets/two.png" alt="Product 2 - Stylish Collection" class="product-image">
+                        <!-- Quick view overlay on hover -->
+                        <div class="overlay">
+                            <button class="quick-view-btn">Quick View</button>
+                        </div>
+                    </div>
+                    <!-- Product details: title, price, rating -->
+                    <div class="product-details">
+                        <h3 class="product-title">FALLACY SWEATSHIRT 01</h3>
+                        <!-- Price -->
+                        <div class="product-price">
+                            <span class="original-price" style="text-decoration: none; color: var(--primary-color); font-size: 18px;">450 BDT</span>
+                        </div>
+                        <!-- Add to cart button -->
+                        <button type="button" class="add-to-cart-btn" data-product-key="featured-home-2" data-title="FALLACY SWEATSHIRT 01" data-price="450" data-image="assets/two.png">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product card 3 -->
+                <div class="product-card">
+                    <!-- Product image with discount badge overlay -->
+                    <div class="product-image-wrapper">
+                        <img src="assets/three.png" alt="Product 3 - Trendy Design" class="product-image">
+                        <!-- Quick view overlay on hover -->
+                        <div class="overlay">
+                            <button class="quick-view-btn">Quick View</button>
+                        </div>
+                    </div>
+                    <!-- Product details: title, price, rating -->
+                    <div class="product-details">
+                        <h3 class="product-title">FALLACY T-SHIRT-01 </h3>
+                        <!-- Price -->
+                        <div class="product-price">
+                            <span class="original-price" style="text-decoration: none; color: var(--primary-color); font-size: 18px;">300 BDT</span>
+                        </div>
+                        <!-- Add to cart button -->
+                        <button type="button" class="add-to-cart-btn" data-product-key="featured-home-3" data-title="FALLACY T-SHIRT-01" data-price="300" data-image="assets/three.png">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product card 4 (Bonus product) -->
+                <div class="product-card">
+                    <!-- Product image with discount badge overlay -->
+                    <div class="product-image-wrapper">
+                        <img src="assets/four.png" alt="Product 4 - JERSEY" class="product-image">
+                        <!-- Quick view overlay on hover -->
+                        <div class="overlay">
+                            <button class="quick-view-btn">Quick View</button>
+                        </div>
+                    </div>
+                    <!-- Product details: title, price, rating -->
+                    <div class="product-details">
+                        <h3 class="product-title">CPL ETE JERSEY</h3>
+                        <!-- Price -->
+                        <div class="product-price">
+                            <span class="original-price" style="text-decoration: none; color: var(--primary-color); font-size: 18px;">500 BDT</span>
+                        </div>
+                        <!-- Add to cart button -->
+                        <button type="button" class="add-to-cart-btn" data-product-key="featured-home-4" data-title="CPL ETE JERSEY" data-price="500" data-image="assets/four.png">Add to Cart</button>
+                    </div>
+                </div>
+                 <!-- Product card 5 -->
+                <div class="product-card">
+                    <!-- Product image with discount badge overlay -->
+                    <div class="product-image-wrapper">
+                        <img src="assets/FIVE.png" alt="Product 3 - Trendy Design" class="product-image">
+                        <!-- Quick view overlay on hover -->
+                        <div class="overlay">
+                            <button class="quick-view-btn">Quick View</button>
+                        </div>
+                    </div>
+                    <!-- Product details: title, price, rating -->
+                    <div class="product-details">
+                        <h3 class="product-title">FALLACY T-SHIRT-02 </h3>
+                        <!-- Price -->
+                        <div class="product-price">
+                            <span class="original-price" style="text-decoration: none; color: var(--primary-color); font-size: 18px;">300 BDT</span>
+                        </div>
+                        <!-- Add to cart button -->
+                        <button type="button" class="add-to-cart-btn" data-product-key="featured-home-5" data-title="FALLACY T-SHIRT-02" data-price="300" data-image="assets/FIVE.png">Add to Cart</button>
+                    </div>
+                </div>
+                 <!-- Product card 6 -->
+                <div class="product-card">
+                    <!-- Product image with discount badge overlay -->
+                    <div class="product-image-wrapper">
+                        <img src="assets/SIX.png" alt="Product 3 - Trendy Design" class="product-image">
+                        <!-- Quick view overlay on hover -->
+                        <div class="overlay">
+                            <button class="quick-view-btn">Quick View</button>
+                        </div>
+                    </div>
+                    <!-- Product details: title, price, rating -->
+                    <div class="product-details">
+                        <h3 class="product-title">FALLACY T-SHIRT-03</h3>
+                        <!-- Price -->
+                        <div class="product-price">
+                            <span class="original-price" style="text-decoration: none; color: var(--primary-color); font-size: 18px;">300 BDT</span>
+                        </div>
+                        <!-- Add to cart button -->
+                        <button type="button" class="add-to-cart-btn" data-product-key="featured-home-6" data-title="FALLACY T-SHIRT-03" data-price="300" data-image="assets/SIX.png">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product card 7 -->
+                <div class="product-card">
+                    <!-- Product image with discount badge overlay -->
+                    <div class="product-image-wrapper">
+                        <img src="assets/PABNA SIRAJGANJ V2.png" alt="Product 3 - Trendy Design" class="product-image">
+                        <!-- Quick view overlay on hover -->
+                        <div class="overlay">
+                            <button class="quick-view-btn">Quick View</button>
+                        </div>
+                    </div>
+                    <!-- Product details: title, price, rating -->
+                    <div class="product-details">
+                        <h3 class="product-title">RCL PABNA-SIRAJGANJ FORUM JERSEY</h3>
+                        <!-- Price -->
+                        <div class="product-price">
+                            <span class="original-price" style="text-decoration: none; color: var(--primary-color); font-size: 18px;">500 BDT</span>
+                        </div>
+                        <!-- Add to cart button -->
+                        <button type="button" class="add-to-cart-btn" data-product-key="featured-home-7" data-title="RCL PABNA-SIRAJGANJ FORUM JERSEY" data-price="500" data-image="assets/PABNA SIRAJGANJ V2.png">Add to Cart</button>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== PROMOTIONAL BANNER SECTION ============================== -->
+    <!-- Special offer banner to encourage customer engagement -->
+    <section class="promo-banner">
+        <div class="promo-content">
+            <h2>Special Offer</h2>
+            <p>GET SPECIAL OFFERS ON WINTER CLOTHINGS</p>
+            <button class="promo-cta-btn">View Deals</button>
+        </div>
+    </section>
+
+    <!-- ============================== FOOTER SECTION ============================== -->
+    <!-- Footer with links, social media, and copyright information -->
+    <footer class="footer">
+        <div class="footer-container">
+            <!-- Footer column 1: About the store -->
+            <div class="footer-column">
+                <h4>About fallacyLAB</h4>
+                <p>We provide premium quality products with the best customer service. Shop with confidence!</p>
+            </div>
+
+            <!-- Footer column 2: Quick links -->
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                </ul>
+            </div>
+
+            <!-- Footer column 3: Customer support -->
+            <div class="footer-column">
+                <h4>Customer Support</h4>
+                <ul class="footer-links">
+                    <li><a href="#shipping">Shipping Info</a></li>
+                    <li><a href="#returns">Returns</a></li>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#terms">Terms & Conditions</a></li>
+                </ul>
+            </div>
+
+            <!-- Footer column 4: Social media icons -->
+            <div class="footer-column">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/profile.php?id=61568635983919" class="social-link" title="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    
+                    <a href="https://www.instagram.com/fallacy_lab/?igsh=MTUxZWx2bmJwNmlsNw%3D%3D#" class="social-link" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                   
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer bottom: Copyright information -->
+        <div class="footer-bottom">
+            <p>&copy; 2026 Fallacy LAB. All rights reserved. | Shahriar Hisham</p>
+        </div>
+    </footer>
+    <script src="js/cart.js"></script>
+    <script src="js/site-widgets.js"></script>
+</body>
+</html>
