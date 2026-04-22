@@ -322,6 +322,28 @@
           var isOpenA = accountPop && accountPop.classList.contains('is-open');
           if (isOpenA) closeAll();
           else openAccount();
+          return;
+        }
+        if (e.target.closest('.quick-view-btn')) {
+          e.preventDefault();
+          var card = e.target.closest('.product-card');
+          if (!card) return;
+          var addBtn = card.querySelector('.add-to-cart-btn');
+          if (!addBtn) return;
+          var productKey = addBtn.getAttribute('data-product-key');
+          var title = addBtn.getAttribute('data-title');
+          var price = addBtn.getAttribute('data-price');
+          var image = addBtn.getAttribute('data-image');
+          if (!productKey || !title || !price || !image) return;
+          var item = {
+            productKey: productKey,
+            title: title,
+            price: price,
+            imagePath: image
+          };
+          sessionStorage.setItem('fallacyQuickViewItem', JSON.stringify(item));
+          window.location.href = 'frontend/quickview.html';
+          return;
         }
       },
       true

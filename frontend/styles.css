@@ -141,6 +141,7 @@ body {
     padding: 8px 15px;
     border: 1px solid var(--border-color);
     transition: all 0.3s ease;
+    position: relative;
 }
 
 .search-box:hover {
@@ -192,14 +193,13 @@ body {
 }
 
 button.icon-link {
-    background: none;
+    background: transparent;
     border: none;
     padding: 0;
+    margin: 0;
     font: inherit;
     cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    outline: none;
 }
 
 /* Badge on cart icon (item count indicator) */
@@ -217,6 +217,165 @@ button.icon-link {
     justify-content: center;
     font-size: 12px;
     font-weight: 700;
+}
+
+/* ============================== FILTER PANEL STYLES ============================== */
+/* Filter panel backdrop for modal effect */
+.filter-backdrop {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1500;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.filter-backdrop.is-open {
+    display: block;
+    opacity: 1;
+}
+
+/* Filter panel container */
+.filter-panel {
+    position: fixed;
+    top: 60px;
+    right: -300px;
+    width: 280px;
+    background-color: var(--white);
+    box-shadow: var(--shadow-hover);
+    z-index: 1600;
+    transition: right 0.3s ease;
+    border-radius: 8px;
+    max-height: 300px;
+}
+
+.filter-panel.is-open {
+    right: 20px;
+}
+
+/* Filter panel content */
+.filter-panel-content {
+    padding: 20px;
+}
+
+.filter-panel-content h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: var(--text-dark);
+}
+
+/* Filter option buttons */
+.filter-btn-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    background-color: var(--secondary-color);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    color: var(--text-dark);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn-option:hover {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border-color: var(--primary-color);
+    transform: translateX(-3px);
+}
+
+.filter-btn-option i {
+    font-size: 16px;
+}
+
+/* Body lock when filter is open */
+body.filter-lock {
+    overflow: hidden;
+}
+
+/* ============================== SEARCH DROPDOWN STYLES ============================== */
+/* Search dropdown container */
+.search-dropdown {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    right: 0;
+    background-color: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    z-index: 1000;
+    max-height: 300px;
+    overflow-y: auto;
+    display: none;
+}
+
+/* Search suggestions container */
+.search-suggestions {
+    padding: 8px 0;
+}
+
+/* Individual suggestion item */
+.search-suggestion-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    border-bottom: 1px solid var(--secondary-color);
+}
+
+.search-suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.search-suggestion-item:hover,
+.search-suggestion-item.focused {
+    background-color: var(--secondary-color);
+}
+
+/* Suggestion item image */
+.search-suggestion-img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+/* Suggestion item info container */
+.search-suggestion-info {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Suggestion item title */
+.search-suggestion-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Suggestion item price */
+.search-suggestion-price {
+    font-size: 12px;
+    color: var(--primary-color);
+    font-weight: 600;
 }
 
 .badge.badge--hidden {
